@@ -1,0 +1,20 @@
+# Vulnerable baseline stand (commit tagged "baseline"), loopback only.
+# Prepared by stand/run.sh, which checks the baseline out into .vuln-src/.
+services:
+  web:
+    build: ../.vuln-src
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/nodegoat
+    command: sh -c "until nc -z -w 2 mongo 27017; do sleep 2; done; node artifacts/db-reset.js && npm start"
+    ports:
+      - "127.0.0.1:4000:4000"
+    networks: [internal, frontend]
+    depends_on: [mongo]
+  mongo:
+    image: mongo:4.4
+    user: mongodb
+    expose: ["27017"]
+    networks: [internal]
+networks:
+  internal: { internal: true }
+  frontend: {}

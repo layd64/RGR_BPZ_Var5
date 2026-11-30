@@ -1,0 +1,24 @@
+name: security
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci --ignore-scripts
+      - name: Security regression tests
+        run: npm run test:security
+      - name: SAST (ESLint + eslint-plugin-security)
+        run: |
+          cd tools/sast && npm install --no-audit --no-fund
+          npx eslint --no-eslintrc -c .eslintrc.json --resolve-plugins-relative-to . \
+            ../../server.js ../../app/app.js ../../app/routes ../../app/data ../../config
+      - name: SCA (npm audit, high and above)
+        run: npm audit --omit=dev --audit-level=high
+        continue-on-error: true   # swig-templates has no fixed release, see residual risk R-01
+      - name: Secret scanning (gitleaks, working tree)
+        uses: gitleaks/gitleaks-action@v2
+        env: { GITLEAKS_CONFIG: .gitleaks.toml }

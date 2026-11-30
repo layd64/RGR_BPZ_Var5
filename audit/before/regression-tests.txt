@@ -1,0 +1,229 @@
+Current Config:
+{
+  port: 4000,
+  db: 'mongodb://localhost:27017/nodegoat',
+  cookieSecret: 'session_cookie_secret_key_here',
+  cryptoKey: 'a_secure_key_for_crypto_here',
+  cryptoAlgo: 'aes256',
+  hostName: 'localhost',
+  environmentalScripts: [
+    `<script>document.write("<script src='http://" + (location.host || "localhost").split(":")[0] + ":35729/livereload.js'></" + "script>");</script>`
+  ],
+  zapHostName: '192.168.56.20',
+  zapPort: '8080',
+  zapApiKey: 'v9dn0balpqas1pcc281tn5ood1',
+  zapApiFeedbackSpeed: 5000
+}
+number
+Updated allocations
+number
+Updated allocations
+Updated contributions
+✖ V1: contribution fields are not evaluated as JavaScript (117.116093ms)
+✖ V2: threshold cannot inject into the $where query (10.581519ms)
+✖ V3: a user cannot read another user's allocations by changing the id (6.703635ms)
+✖ V4: non-admin users cannot open or change /benefits (9.231472ms)
+Updated user profile
+✖ V5: profile first name is HTML-escaped when rendered (9.97979ms)
+✖ V6: /learn does not redirect to arbitrary external hosts (4.215449ms)
+✖ V7: /research cannot be pointed at internal addresses (13.712072ms)
+✖ V8a: passwords are not stored in plaintext (0.449565ms)
+Error: attempt to login with invalid user:  nosuchuser
+✖ V8b: login errors do not reveal whether the user exists (8.589071ms)
+✖ V8c: session id is regenerated on login (no session fixation) (5.033432ms)
+✖ V9: crafted bankRouting value does not block the event loop (1690.932713ms)
+✔ F1: a user still sees their own allocations (5.871464ms)
+Updated contributions
+✔ F2: valid contribution percentages are accepted (9.450011ms)
+✔ F3: allowed learning resources are still redirected (3.49756ms)
+✔ F4: correct credentials still log the user in (1.827639ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 4
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2049.593155
+
+✖ failing tests:
+
+test at test/security/regression.test.js:67:1
+✖ V1: contribution fields are not evaluated as JavaScript (117.116093ms)
+  AssertionError [ERR_ASSERTION]: payload was executed on the server
+  
+  1 !== undefined
+  
+      at TestContext.<anonymous> (/tmp/wt/test/security/regression.test.js:74:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/security/regression.test.js:79:1
+✖ V2: threshold cannot inject into the $where query (10.581519ms)
+  AssertionError [ERR_ASSERTION]: other users' allocations were returned
+      at TestContext.<anonymous> (/tmp/wt/test/security/regression.test.js:84:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/security/regression.test.js:91:1
+✖ V3: a user cannot read another user's allocations by changing the id (6.703635ms)
+  AssertionError [ERR_ASSERTION]: Bob's allocations were shown to Alice
+      at TestContext.<anonymous> (/tmp/wt/test/security/regression.test.js:95:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/security/regression.test.js:99:1
+✖ V4: non-admin users cannot open or change /benefits (9.231472ms)
+  AssertionError [ERR_ASSERTION]: non-admin got the admin benefits page
+      at TestContext.<anonymous> (/tmp/wt/test/security/regression.test.js:103:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 200,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/security/regression.test.js:110:1
+✖ V5: profile first name is HTML-escaped when rendered (9.97979ms)
+  AssertionError [ERR_ASSERTION]: script tag rendered verbatim
+      at TestContext.<anonymous> (/tmp/wt/test/security/regression.test.js:119:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/security/regression.test.js:124:1
+✖ V6: /learn does not redirect to arbitrary external hosts (4.215449ms)
+  AssertionError [ERR_ASSERTION]: redirected to https://evil.example/phish
+      at TestContext.<anonymous> (/tmp/wt/test/security/regression.test.js:128:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/security/regression.test.js:132:1
+✖ V7: /research cannot be pointed at internal addresses (13.712072ms)
+  AssertionError [ERR_ASSERTION]: server made a request to an attacker-chosen internal URL
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/tmp/wt/test/security/regression.test.js:141:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/security/regression.test.js:149:1
+✖ V8a: passwords are not stored in plaintext (0.449565ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+  
+  'Str0ngPassw0rd'
+      at TestContext.<anonymous> (/tmp/wt/test/security/regression.test.js:150:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Str0ngPassw0rd',
+    expected: 'Str0ngPassw0rd',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/security/regression.test.js:153:1
+✖ V8b: login errors do not reveal whether the user exists (8.589071ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'Invalid username'
+  - 'Invalid password'
+             ^
+  
+      at TestContext.<anonymous> (/tmp/wt/test/security/regression.test.js:158:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Invalid username',
+    expected: 'Invalid password',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/security/regression.test.js:161:1
+✖ V8c: session id is regenerated on login (no session fixation) (5.033432ms)
+  AssertionError [ERR_ASSERTION]: session id was not rotated after login
+      at TestContext.<anonymous> (/tmp/wt/test/security/regression.test.js:167:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'connect.sid=s%3AiM7TYEYo883_eXDRCAfZebx6Y9kCB0Kw.iX1AdJz%2BJASeFkeQ1jAp2zfwpatkLV19C3tev4am5II',
+    expected: 'connect.sid=s%3AiM7TYEYo883_eXDRCAfZebx6Y9kCB0Kw.iX1AdJz%2BJASeFkeQ1jAp2zfwpatkLV19C3tev4am5II',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/security/regression.test.js:171:1
+✖ V9: crafted bankRouting value does not block the event loop (1690.932713ms)
+  AssertionError [ERR_ASSERTION]: request took 1685 ms (catastrophic backtracking)
+      at TestContext.<anonymous> (/tmp/wt/test/security/regression.test.js:180:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

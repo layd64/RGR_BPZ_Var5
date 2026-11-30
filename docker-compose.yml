@@ -1,0 +1,28 @@
+# Isolated audit stand: the app is published on the loopback interface only,
+# MongoDB is not published at all and lives on an internal network.
+services:
+  web:
+    build: .
+    environment:
+      NODE_ENV: production
+      MONGODB_URI: mongodb://mongo:27017/nodegoat
+      SESSION_SECRET: ${SESSION_SECRET:-change-me-local-demo-only}
+      # isolation: the research page must never call a real external site from the stand
+      RESEARCH_BASE_URL: http://127.0.0.1:9/quote/
+    command: sh -c "until nc -z -w 2 mongo 27017; do sleep 2; done; node artifacts/db-reset.js && node server.js"
+    ports:
+      - "127.0.0.1:4001:4000"
+    networks: [internal, frontend]
+    depends_on: [mongo]
+
+  mongo:
+    image: mongo:4.4
+    user: mongodb
+    expose:
+      - 27017
+    networks: [internal]
+
+networks:
+  internal:
+    internal: true
+  frontend: {}

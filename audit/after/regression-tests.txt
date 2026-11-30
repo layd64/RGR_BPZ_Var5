@@ -1,0 +1,35 @@
+Config loaded for environment: development
+number
+Updated allocations
+(node:1108) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+number
+Updated allocations
+✔ V1: contribution fields are not evaluated as JavaScript (388.617333ms)
+undefined
+undefined
+✔ V2: threshold cannot inject into the $where query (99.324844ms)
+✔ V3: a user cannot read another user's allocations by changing the id (90.563913ms)
+✔ V4: non-admin users cannot open or change /benefits (92.734067ms)
+Updated user profile
+✔ V5: profile first name is HTML-escaped when rendered (89.523664ms)
+✔ V6: /learn does not redirect to arbitrary external hosts (84.669253ms)
+✔ V7: /research cannot be pointed at internal addresses (88.730109ms)
+✔ V8a: passwords are not stored in plaintext (0.215323ms)
+Error: attempt to login with invalid user: nosuchuser
+✔ V8b: login errors do not reveal whether the user exists (86.725548ms)
+✔ V8c: session id is regenerated on login (no session fixation) (85.791458ms)
+✔ V9: crafted bankRouting value does not block the event loop (94.631328ms)
+✔ F1: a user still sees their own allocations (90.556979ms)
+Updated contributions
+✔ F2: valid contribution percentages are accepted (90.380721ms)
+✔ F3: allowed learning resources are still redirected (89.679791ms)
+✔ F4: correct credentials still log the user in (81.807168ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1707.55329

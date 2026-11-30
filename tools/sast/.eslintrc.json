@@ -1,0 +1,3 @@
+{"root":true,"parserOptions":{"ecmaVersion":2020},"env":{"node":true,"es6":true},
+"plugins":["security"],"extends":["plugin:security/recommended"],
+"rules":{"no-eval":"error","no-implied-eval":"error","no-new-func":"error"}}

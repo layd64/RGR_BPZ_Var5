@@ -1,0 +1,4 @@
+node_modules/
+artifacts/cert/*.key
+.env
+.vuln-src/

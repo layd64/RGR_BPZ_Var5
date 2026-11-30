@@ -1,0 +1,44 @@
+Докази експлуатації — стенд fixed (http://127.0.0.1:4001)
+Час: 2026-11-27T08:40:12.534Z
+Облікові записи синтетичні; ціль ізольована на 127.0.0.1.
+
+Автентифікація user1: HTTP 302 → /dashboard
+
+V1 — SSJS eval() у /contributions
+  Запит 1: POST /contributions  preTax=RGR_PLAIN_STRING  (звичайний рядок, не число)
+  Відповідь: HTTP 200; ReferenceError (рядок виконано як код): false
+  Запит 2: POST /contributions  preTax=(function(){throw new Error('RGR-EVAL-PROOF-'+(6*7))})()
+  Відповідь: HTTP 200; у відповіді обчислений маркер RGR-EVAL-PROOF-42: false
+  Обидва результати неможливі, якщо вхід не виконується як JavaScript на сервері.
+
+V2 — NoSQL $where-ін'єкція у /allocations
+  Запит:   GET /allocations/2?threshold=0'; return true; var x='
+  Відповідь: HTTP 500; повернуто записи: (немає)
+  На виправленій версії той самий запит дає HTTP 400/порожній результат.
+
+V3 — IDOR у /allocations/:userId
+  Запит:   GET /allocations/3   (сесія user1, id=2)
+  Відповідь: HTTP 200; показано власника: (немає)
+
+V4 — Відсутній контроль доступу до /benefits
+  Запит:   GET /benefits   (звичайний user1)
+  Відповідь: HTTP 302  (200 = адмін-сторінка доступна не-адміну)
+  Запит:   POST /benefits  userId=3&benefitStartDate=2000-01-01 → HTTP 302
+
+V6 — Відкрите перенаправлення у /learn
+  Запит:   GET /learn?url=https://evil.example/phish
+  Відповідь: HTTP 400  Location: (немає)
+
+V7 — SSRF у /research
+  Запит:   GET /research?symbol=AAPL&url=http://127.0.0.1:9124/?symbol=
+  Відповідь: HTTP 200; містить секрет внутрішнього сервісу: false
+
+V8 — Автентифікація та сесії
+  V8c session fixation: cookie до входу ≠ після входу? true
+       (однаковість ідентифікатора = фіксація сесії можлива)
+  V8b перелічення: помилка для невідомого користувача: "alert-danger"> &times; Invalid username and/or password"
+                   помилка для хибного пароля:        "alert-danger"> &times; Invalid username and/or password"
+
+V9 — ReDoS у валідації bankRouting (/profile)
+  Запит:   POST /profile  bankRouting="1"×27+"!"
+  Час відповіді: 4 мс  (на вразливій версії зростає експоненційно з довжиною)

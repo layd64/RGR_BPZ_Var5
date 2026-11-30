@@ -1,0 +1,7 @@
+# The audit/ folder stores scanner reports that quote the findings themselves.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "audit evidence"
+paths = ['''^audit/''']
